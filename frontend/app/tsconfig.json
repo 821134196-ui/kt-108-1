@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@gym/ui-common": ["../packages/ui-common/src"],
+      "@gym/ui-common/*": ["../packages/ui-common/src/*"],
+      "@gym/ui-member": ["../packages/ui-member/src"],
+      "@gym/ui-member/*": ["../packages/ui-member/src/*"],
+      "@gym/ui-course": ["../packages/ui-course/src"],
+      "@gym/ui-course/*": ["../packages/ui-course/src/*"],
+      "@gym/ui-pt": ["../packages/ui-pt/src"],
+      "@gym/ui-pt/*": ["../packages/ui-pt/src/*"],
+      "@gym/ui-store": ["../packages/ui-store/src"],
+      "@gym/ui-store/*": ["../packages/ui-store/src/*"],
+      "@gym/ui-marketing": ["../packages/ui-marketing/src"],
+      "@gym/ui-marketing/*": ["../packages/ui-marketing/src/*"],
+      "@gym/ui-report": ["../packages/ui-report/src"],
+      "@gym/ui-report/*": ["../packages/ui-report/src/*"]
+    }
+  },
+  "include": ["src"],
+  "references": [{ "path": "../tsconfig.node.json" }]
+}

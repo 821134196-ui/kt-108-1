@@ -1,0 +1,262 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Store {
+  id           String   @id @default(uuid())
+  name         String
+  address      String
+  phone        String
+  openTime     String
+  closeTime    String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  members      Member[]
+  coaches      Coach[]
+  courses      Course[]
+  equipment    Equipment[]
+  bodyTests    BodyTest[]
+  checkIns     CheckIn[]
+}
+
+model Member {
+  id           String   @id @default(uuid())
+  storeId      String
+  name         String
+  phone        String   @unique
+  gender       String?
+  birthDate    DateTime?
+  avatar       String?
+  referralCode String   @unique
+  referrerId   String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  store        Store       @relation(fields: [storeId], references: [id])
+  referrer     Member?     @relation("Referrals", fields: [referrerId], references: [id])
+  referrals    Member[]    @relation("Referrals")
+  cards        MemberCard[]
+  courseBookings CourseBooking[]
+  ptSessions   PTSession[]
+  coupons      MemberCoupon[]
+  bodyTests    BodyTest[]
+  checkIns     CheckIn[]
+  equipmentBookings EquipmentBooking[]
+}
+
+model MemberCard {
+  id           String     @id @default(uuid())
+  memberId     String
+  cardType     String
+  name         String
+  totalTimes   Int?
+  remainTimes  Int?
+  startDate    DateTime?
+  endDate      DateTime?
+  status       String     @default("ACTIVE")
+  price        Decimal
+  freezeStart  DateTime?
+  freezeEnd    DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  member       Member       @relation(fields: [memberId], references: [id])
+  renewals     CardRenewal[]
+  freezes      CardFreeze[]
+  ptSessions   PTSession[]
+  checkIns     CheckIn[]
+}
+
+model CardRenewal {
+  id           String   @id @default(uuid())
+  memberCardId String
+  price        Decimal
+  addDays      Int?
+  addTimes     Int?
+  renewedAt    DateTime @default(now())
+
+  memberCard   MemberCard @relation(fields: [memberCardId], references: [id])
+}
+
+model CardFreeze {
+  id           String   @id @default(uuid())
+  memberCardId String
+  startDate    DateTime
+  endDate      DateTime
+  reason       String?
+  createdAt    DateTime @default(now())
+
+  memberCard   MemberCard @relation(fields: [memberCardId], references: [id])
+}
+
+model Coach {
+  id           String   @id @default(uuid())
+  storeId      String
+  name         String
+  phone        String
+  specialty    String
+  avatar       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  store        Store      @relation(fields: [storeId], references: [id])
+  courses      Course[]
+  ptSchedules  PTSchedule[]
+  ptSessions   PTSession[]
+}
+
+model Course {
+  id           String       @id @default(uuid())
+  storeId      String
+  coachId      String
+  name         String
+  category     String
+  capacity     Int
+  startTime    DateTime
+  endTime      DateTime
+  status       String       @default("SCHEDULED")
+  isTrial      Boolean      @default(false)
+  description  String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  store        Store         @relation(fields: [storeId], references: [id])
+  coach        Coach         @relation(fields: [coachId], references: [id])
+  bookings     CourseBooking[]
+}
+
+model CourseBooking {
+  id           String        @id @default(uuid())
+  memberId     String
+  courseId     String
+  status       String        @default("CONFIRMED")
+  waitlistPos  Int?
+  bookedAt     DateTime      @default(now())
+  cancelledAt  DateTime?
+  cancelReason String?
+  penaltyApplied Boolean     @default(false)
+
+  member       Member        @relation(fields: [memberId], references: [id])
+  course       Course        @relation(fields: [courseId], references: [id])
+}
+
+model PTSchedule {
+  id           String   @id @default(uuid())
+  coachId      String
+  date         DateTime
+  startTime    String
+  endTime      String
+  status       String   @default("AVAILABLE")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  coach        Coach     @relation(fields: [coachId], references: [id])
+  session      PTSession?
+}
+
+model PTSession {
+  id           String   @id @default(uuid())
+  scheduleId   String   @unique
+  memberId     String
+  coachId      String
+  memberCardId String?
+  status       String   @default("CONFIRMED")
+  note         String?
+  completedAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  schedule     PTSchedule  @relation(fields: [scheduleId], references: [id])
+  member       Member      @relation(fields: [memberId], references: [id])
+  coach        Coach       @relation(fields: [coachId], references: [id])
+  memberCard   MemberCard? @relation(fields: [memberCardId], references: [id])
+}
+
+model Equipment {
+  id           String   @id @default(uuid())
+  storeId      String
+  name         String
+  zone         String
+  totalSlots   Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  store        Store             @relation(fields: [storeId], references: [id])
+  bookings     EquipmentBooking[]
+}
+
+model EquipmentBooking {
+  id           String   @id @default(uuid())
+  equipmentId  String
+  memberId     String
+  startTime    DateTime
+  endTime      DateTime
+  createdAt    DateTime @default(now())
+
+  equipment    Equipment @relation(fields: [equipmentId], references: [id])
+  member       Member    @relation(fields: [memberId], references: [id])
+}
+
+model BodyTest {
+  id           String   @id @default(uuid())
+  memberId     String
+  storeId      String
+  height       Decimal
+  weight       Decimal
+  bmi          Decimal?
+  bodyFat      Decimal?
+  muscleMass   Decimal?
+  note         String?
+  testedAt     DateTime @default(now())
+
+  member       Member   @relation(fields: [memberId], references: [id])
+  store        Store    @relation(fields: [storeId], references: [id])
+}
+
+model CheckIn {
+  id           String   @id @default(uuid())
+  memberId     String
+  storeId      String
+  checkInAt    DateTime @default(now())
+  memberCardId String?
+
+  member       Member      @relation(fields: [memberId], references: [id])
+  store        Store       @relation(fields: [storeId], references: [id])
+  memberCard   MemberCard? @relation(fields: [memberCardId], references: [id])
+}
+
+model Coupon {
+  id           String       @id @default(uuid())
+  name         String
+  type         String
+  value        Decimal
+  minConsume   Decimal?
+  startDate    DateTime
+  endDate      DateTime
+  totalCount   Int
+  usedCount    Int         @default(0)
+  isTrial      Boolean     @default(false)
+  description  String?
+  createdAt    DateTime    @default(now())
+
+  memberCoupons MemberCoupon[]
+}
+
+model MemberCoupon {
+  id           String       @id @default(uuid())
+  memberId     String
+  couponId     String
+  status       String       @default("ACTIVE")
+  usedAt       DateTime?
+  source       String
+  createdAt    DateTime     @default(now())
+
+  member       Member       @relation(fields: [memberId], references: [id])
+  coupon       Coupon       @relation(fields: [couponId], references: [id])
+}

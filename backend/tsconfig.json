@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@gym/common": ["packages/common/src"],
+      "@gym/common/*": ["packages/common/src/*"],
+      "@gym/member": ["packages/member/src"],
+      "@gym/member/*": ["packages/member/src/*"],
+      "@gym/course": ["packages/course/src"],
+      "@gym/course/*": ["packages/course/src/*"],
+      "@gym/pt": ["packages/pt/src"],
+      "@gym/pt/*": ["packages/pt/src/*"],
+      "@gym/store": ["packages/store/src"],
+      "@gym/store/*": ["packages/store/src/*"],
+      "@gym/marketing": ["packages/marketing/src"],
+      "@gym/marketing/*": ["packages/marketing/src/*"],
+      "@gym/report": ["packages/report/src"],
+      "@gym/report/*": ["packages/report/src/*"]
+    }
+  },
+  "include": ["packages/*/src/**/*", "server/src/**/*", "prisma/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

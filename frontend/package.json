@@ -1,0 +1,14 @@
+{
+  "name": "gym-management-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "app"
+  ],
+  "scripts": {
+    "dev": "npm --workspace app run dev",
+    "build": "npm run build --workspaces --if-present",
+    "preview": "npm --workspace app run preview"
+  }
+}

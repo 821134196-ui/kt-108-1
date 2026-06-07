@@ -1,0 +1,13 @@
+{
+  "name": "@gym/common",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "@prisma/client": "^5.10.0"
+  }
+}
